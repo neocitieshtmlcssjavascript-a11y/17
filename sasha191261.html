@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>ULTRA-MEGA-SITE | Самый Крутой Сайт во Вселенной</title>
+    <style>
+        /* Общие стили и крутой фон */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            overflow: hidden; /* Чтобы не было прокрутки самого сайта */
+            cursor: none; /* Прячем стандартный курсор */
+        }
+
+        /* Кастомный курсор-кружочек */
+        #cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #00d2ff;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+            box-shadow: 0 0 15px #00d2ff;
+        }
+
+        /* Главный контейнер */
+        #app {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Боковая панель (меню) */
+        nav {
+            width: 250px;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            border-right: 1px solid #333;
+        }
+
+        nav h1 {
+            font-size: 1.2rem;
+            color: #00d2ff;
+            text-shadow: 0 0 10px #00d2ff;
+            margin-bottom: 30px;
+        }
+
+        nav button {
+            background: transparent;
+            border: 1px solid #444;
+            color: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            text-align: left;
+            transition: 0.3s;
+        }
+
+        nav button:hover {
+            background: #00d2ff;
+            color: #000;
+            box-shadow: 0 0 20px #00d2ff;
+        }
+
+        /* Главное окно просмотра */
+        main {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        /* Тот самый беленький экранчик (превью) */
+        #display-window {
+            width: 90%;
+            height: 400px;
+            background: white;
+            border-radius: 15px;
+            border: 5px solid #333;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            color: black;
+            overflow: auto;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        /* Поля для ввода кода */
+        textarea {
+            width: 90%;
+            height: 150px;
+            background: #0f3460;
+            color: #e94560;
+            border: 2px solid #533483;
+            border-radius: 10px;
+            padding: 10px;
+            font-family: monospace;
+            margin-top: 10px;
+        }
+
+        .tab-content { display: none; width: 100%; text-align: center; }
+        .active { display: block; }
+
+        /* Картинка без файла (CSS Art) */
+        .css-art {
+            width: 100px;
+            height: 100px;
+            background: gold;
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 0 50px orange;
+            margin: 20px auto;
+        }
+        .css-art::before {
+            content: "★";
+            font-size: 50px;
+            color: white;
+            position: absolute;
+            top: 15px;
+            left: 25px;
+        }
+
+        .age-badge {
+            background: linear-gradient(45deg, #ff00cc, #3333ff);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+
+    <div id="app">
+        <!-- Боковое меню -->
+        <nav>
+            <h1>ULTRA SITE 🚀</h1>
+            <button onclick="showTab('welcome')">🏠 Приветствие</button>
+            <button onclick="showTab('account')">👤 Аккаунт</button>
+            <button onclick="showTab('html-editor')">🌐 HTML Мастер</button>
+            <button onclick="showTab('lua-editor')">🌙 Lua Скрипты</button>
+            <div style="margin-top: auto;">
+                <span class="age-badge">Для всех: 5 - 122 лет</span>
+            </div>
+        </nav>
+
+        <!-- Основная область -->
+        <main>
+            <!-- Секция: Приветствие -->
+            <div id="welcome" class="tab-content active">
+                <h2>Добро пожаловать на Самый Крутой Сайт!</h2>
+                <div class="css-art"></div>
+                <p>Этот сайт работает просто идеально. Нажимай на кнопки слева, чтобы менять реальность!</p>
+            </div>
+
+            <!-- Секция: Аккаунт -->
+            <div id="account" class="tab-content">
+                <h2>Создать аккаунт</h2>
+                <input type="text" placeholder="Придумай ник" style="padding:10px; border-radius:5px;"><br><br>
+                <input type="password" placeholder="Твой пароль" style="padding:10px; border-radius:5px;"><br><br>
+                <button onclick="alert('Аккаунт создан! Ты теперь легенда.')" style="padding:10px 20px;">Зарегистрироваться</button>
+            </div>
+
+            <!-- Секция: HTML Редактор -->
+            <div id="html-editor" class="tab-content">
+                <h2>HTML Конструктор</h2>
+                <textarea id="html-code" placeholder="Напиши тут <h1>Привет</h1>"></textarea>
+                <br>
+                <button onclick="runHtml()" style="background:#28a745; color:white; padding:10px 30px; border:none; border-radius:5px; margin-top:10px;">СТАРТ (Телепортация)</button>
+            </div>
+
+            <!-- Секция: Lua Редактор -->
+            <div id="lua-editor" class="tab-content">
+                <h2>Lua Script Симулятор</h2>
+                <p>(Имитация выполнения Lua кода)</p>
+                <textarea id="lua-code" placeholder="print('Hello Lua!')"></textarea>
+                <br>
+                <button onclick="runLua()" style="background:#007bff; color:white; padding:10px 30px; border:none; border-radius:5px; margin-top:10px;">Запустить Lua</button>
+            </div>
+
+            <!-- ТО САМОЕ ОКОШКО -->
+            <div id="display-window">
+                <div id="preview-area">Здесь появится твой крутой код...</div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Движение крутого курсора
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Функция переключения вкладок без перезагрузки
+        function showTab(tabId) {
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // Телепортация HTML кода в белое окошко
+        function runHtml() {
+            const code = document.getElementById('html-code').value;
+            const preview = document.getElementById('preview-area');
+            preview.innerHTML = code;
+            console.log("HTML Скрипт активирован:", code);
+        }
+
+        // Симуляция Lua
+        function runLua() {
+            const code = document.getElementById('lua-code').value;
+            const preview = document.getElementById('preview-area');
+            preview.innerHTML = "<p style='color: blue; font-family: monospace;'>[Lua Output]: " + code + " исполнен успешно!</p>";
+            alert("Lua Script запущен! Проверь консоль или окошко.");
+        }
+    </script>
+</body>
+</html>
